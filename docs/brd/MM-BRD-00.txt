@@ -1,0 +1,209 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-00 · Programme Overview
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-00
+ | Title
+ | Programme Overview
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-01, MM-BRD-02, MM-BRD-03, MM-BRD-04, MM-BRD-05
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document sets out the overall business requirements for launching Mena Markets, a regulated online broker offering forex, bullion and energy CFDs to retail and professional clients in the Middle East and North Africa (MENA) and other permitted markets. It frames the five module BRDs (MM-BRD-01 to MM-BRD-05) and holds the requirements that apply to all of them.
+2. Background and business objectives
+Mena Markets will operate as an online FX/CFD broker under the licence of [REGULATOR NAME], licence no. [LICENCE NUMBER], through [MENA MARKETS LEGAL ENTITY NAME]. No regulatory approval is assumed by this document; every regulatory statement must be confirmed with the regulator and legal counsel before launch.
+The business model is to earn revenue from spreads, commissions and swaps on client trading, and to grow the client base through direct marketing and a partnership program of Introducing Brokers (IBs) and affiliates.
+Business objectives
+Launch a compliant, fully digital broker in which a client can register, complete KYC, fund, and trade on one platform within [24 HOURS] of sign-up.
+Offer one trading platform (MenaTrader) across web and mobile, so that support, risk and technology stay focused on one product.
+Offer a clear range of four account types, including Islamic swap-free accounts for the MENA market.
+Reach [N] funded clients and [N] monthly traded lots within [12] months of launch, with at least [X]% of new funded clients from the partnership program.
+Keep client money segregated and reconciled daily, with zero unreconciled differences.
+3. Scope
+In scope
+Public website in English and Arabic (MM-BRD-01)
+Account types, client onboarding, KYC/AML, client categorisation and funding (MM-BRD-02)
+MenaTrader trading platform: web and mobile web (MM-BRD-03)
+Product range: forex, bullion and energy CFDs, with contract specifications (MM-BRD-04)
+Partnership: Introducing Broker program and affiliate program (MM-BRD-05)
+Back-office for compliance, finance, dealing and support teams (requirements held in each module BRD)
+Out of scope
+Any trading platform other than MenaTrader (for example third-party desktop terminals)
+Products other than forex, bullion and energy CFDs (indices, shares, crypto) in phase 1
+Copy trading, social trading and managed accounts (PAMM/MAM) in phase 1
+Physical delivery of any underlying asset
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Cross-cutting business requirements
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | GEN-01
+ | Every client-facing screen, document and notification must be available in English and Arabic, with a right-to-left layout for Arabic.
+ | Must
+ | A reviewer can switch language on every screen; Arabic screens render right to left with no clipped text.
+ | GEN-02
+ | The legal entity name, regulator, licence number and registered address must appear in the website footer and on every client document.
+ | Must
+ | Footer and documents show the values from one configuration source; no hard-coded values.
+ | GEN-03
+ | The approved CFD risk warning, including the percentage of retail accounts that lose money, must be shown on every web page, app screen and marketing asset.
+ | Must
+ | Risk warning is visible without scrolling on mobile; percentage is updated from configuration each quarter.
+ | GEN-04
+ | Clients must not be able to trade live until onboarding, KYC and the appropriateness assessment are complete and approved.
+ | Must
+ | Attempts to fund above the test limit or trade live before approval are blocked and logged.
+ | GEN-05
+ | All client alerts and notices must be delivered in-app (and by email/SMS only where [CONFIRM CHANNELS] is approved).
+ | Must
+ | Each event type in MM-BRD-02 to 05 produces an in-app notification within 5 seconds.
+ | GEN-06
+ | All business parameters (spreads, commissions, leverage caps, swaps, deposit limits, rebate rates) must be held in configuration and changed only by authorised staff, with every change recorded.
+ | Must
+ | Audit log shows who changed what, when, old and new values.
+ | GEN-07
+ | Every order, price, balance movement and configuration change must be recorded so that the full history of any client account can be rebuilt for the regulator.
+ | Must
+ | A compliance user can export the complete history of any account for any date range.
+ | GEN-08
+ | Clients must be able to reach support by in-app chat in English and Arabic during [SUPPORT HOURS].
+ | Should
+ | Chat is available on web and mobile; average first response under [2] minutes.
+ | 
+6. Regulatory and compliance requirements
+Operate only within the permissions of the licence issued by [REGULATOR NAME]; marketing and onboarding must be restricted to permitted jurisdictions listed in [PERMITTED COUNTRIES LIST].
+Apply client categorisation (retail, professional, eligible counterparty if applicable) and the protections that apply to each category, including leverage limits and negative balance protection for retail clients, as required by [APPLICABLE RULEBOOK].
+Hold client money in segregated accounts at [BANK(S)] and reconcile daily.
+Run AML/CTF controls: customer due diligence, sanctions and PEP screening, transaction monitoring and suspicious activity reporting to [FIU NAME].
+Keep records for at least [N] years, or longer if the regulator requires.
+Publish client agreement, order execution policy, conflicts of interest policy, risk disclosure, privacy policy, complaints procedure and key information documents, each version controlled.
+7. Non-functional requirements
+Area
+ | Requirement
+ | Availability
+ | Trading platform available [99.9]% during market hours; planned maintenance only at weekends.
+ | Performance
+ | Market order fill under [100] ms at the 99th percentile, including during high-impact news.
+ | Capacity
+ | Support [5,000] concurrent traders and [500] orders per second at launch, scalable to 10x.
+ | Security
+ | Two-factor login for all users; encryption of personal data at rest and in transit; annual penetration test.
+ | Data protection
+ | Comply with [APPLICABLE DATA PROTECTION LAW]; client data hosted in [HOSTING REGION].
+ | Accessibility
+ | Web and mobile meet WCAG 2.1 AA.
+ | 8. Success measures (KPIs)
+Measure
+ | Target
+ | Sign-up to funded conversion
+ | [X]%
+ | Median time from sign-up to first trade
+ | < [24] hours
+ | Monthly active traders
+ | [N]
+ | Monthly traded volume (lots)
+ | [N]
+ | Client money reconciliation breaks
+ | 0
+ | Complaints per 1,000 clients
+ | < [N]
+ | 9. Assumptions, dependencies and constraints
+Licence and permissions from [REGULATOR NAME] are granted before go-live.
+Liquidity provider(s) [LP NAME(S)] and payment provider(s) [PSP NAME(S)] are contracted before go-live.
+KYC/identity verification provider [KYC VENDOR] is contracted.
+MenaTrader is built or licensed under the decision recorded in MM-BRD-03.
+10. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Regulator, licence number and legal entity
+ | Compliance
+ | [DATE]
+ | 2
+ | Permitted and restricted countries
+ | Compliance
+ | [DATE]
+ | 3
+ | Risk warning percentage (retail accounts losing money)
+ | Compliance / Risk
+ | [DATE]
+ | 4
+ | Client money banks
+ | Finance
+ | [DATE]
+ | 5
+ | Liquidity providers and execution model (A-book / B-book / hybrid)
+ | Dealing
+ | [DATE]
+ | 6
+ | Launch date
+ | Executive sponsor
+ | [DATE]
+ | 11. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 

@@ -1,0 +1,302 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-02 · Account Types and Client Onboarding
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-02
+ | Title
+ | Account Types and Client Onboarding
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-00, MM-BRD-01, MM-BRD-03, MM-BRD-04, MM-BRD-05
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document defines the account types Mena Markets will offer and the business requirements for client registration, KYC/AML, client categorisation, the client portal and funding (deposits and withdrawals).
+2. Background and business objectives
+Account types must be simple to compare and suited to beginner and active traders, with Islamic options for MENA clients. Onboarding must be fully digital while meeting KYC/AML and appropriateness rules.
+Business objectives
+Approve [X]% of complete applications automatically within [10] minutes.
+Offer four clear account types.
+Process [X]% of withdrawals within [1] business day.
+3. Scope
+In scope
+Account types: Standard, Raw, Islamic, Demo
+Registration, KYC, appropriateness assessment, client categorisation
+Client portal and wallet
+Deposits, withdrawals and internal transfers
+Out of scope
+Corporate and joint accounts in phase 1 [CONFIRM]
+Crypto deposits and withdrawals
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Account types summary
+(all values are placeholders set in configuration)
+Feature
+ | Standard
+ | Raw
+ | Islamic
+ | Demo
+ | Target client
+ | New and casual traders
+ | Active and high-volume traders
+ | Clients requiring swap-free trading
+ | Anyone learning or testing
+ | Minimum deposit
+ | [$100]
+ | [$500]
+ | As Standard or Raw
+ | None
+ | Spreads from
+ | [1.2] pips
+ | [0.0] pips
+ | As chosen base account
+ | Live
+ | Commission
+ | None
+ | [$3.50] per lot per side
+ | As chosen base account
+ | None
+ | Overnight swap
+ | Yes
+ | Yes
+ | No (swap-free; admin fee [IF ANY])
+ | Simulated
+ | Max retail leverage
+ | Per product cap
+ | Per product cap
+ | Per product cap
+ | Per product cap
+ | Base currencies
+ | USD, EUR, AED [CONFIRM]
+ | USD, EUR, AED
+ | USD, EUR, AED
+ | USD
+ | Platform
+ | MenaTrader
+ | MenaTrader
+ | MenaTrader
+ | MenaTrader
+ | Products
+ | FX, bullion, energies
+ | FX, bullion, energies
+ | FX, bullion, energies
+ | FX, bullion, energies
+ | Stop-out level
+ | [50]%
+ | [50]%
+ | [50]%
+ | [50]%
+ | 6. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Account types
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | ACC-01
+ | Offer Standard, Raw, Islamic and Demo accounts with the conditions in the summary table.
+ | Must
+ | Each type can be opened from the client portal with its configured conditions.
+ | ACC-02
+ | A client may hold several trading accounts of different types and currencies under one profile, up to [N].
+ | Should
+ | Client can open an additional account without repeating KYC.
+ | ACC-03
+ | Islamic accounts must be available on request, after the client confirms the swap-free terms; misuse rules per [ISLAMIC ACCOUNT TERMS] must be configurable.
+ | Must
+ | No swap is charged or paid on Islamic accounts; terms acceptance is recorded.
+ | ACC-04
+ | Demo accounts must use live prices, virtual balance of [$10,000] (resettable), and expire after [30] days of inactivity.
+ | Must
+ | Demo can be reset by the client; no demo balance can reach real funds.
+ | ACC-05
+ | Clients may select leverage up to the cap for their category and product; changes are applied to new positions only.
+ | Must
+ | Requests above the cap are rejected with an explanation.
+ | 
+Registration and KYC
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | KYC-01
+ | Registration captures name, email, mobile, country of residence, nationality, date of birth and password, with two-factor setup.
+ | Must
+ | Registration completes in under 3 minutes on mobile.
+ | KYC-02
+ | Identity document and proof of address are uploaded and verified through [KYC VENDOR], with liveness check.
+ | Must
+ | Pass/fail result stored with vendor reference; failures go to the compliance queue.
+ | KYC-03
+ | Every client is screened against sanctions, PEP and adverse media lists at onboarding and daily thereafter.
+ | Must
+ | Matches block activation and alert compliance.
+ | KYC-04
+ | Economic profile captured: employment, income, net worth, source of funds and wealth, expected deposit amount.
+ | Must
+ | Fields mandatory; enhanced due diligence triggered above [THRESHOLD].
+ | KYC-05
+ | Appropriateness assessment tests knowledge and experience of leveraged products; failing clients receive a warning and are [DEMO ONLY / ALLOWED WITH WARNING – CONFIRM].
+ | Must
+ | Score, answers and outcome stored; rule configurable.
+ | KYC-06
+ | Clients are categorised as retail by default; a client may request professional status, which requires evidence and compliance approval.
+ | Must
+ | Approved professionals see changed leverage and protections; decision recorded.
+ | KYC-07
+ | Client accepts the client agreement, risk disclosure, execution policy and privacy policy; the versions accepted are stored.
+ | Must
+ | Audit shows document version and timestamp per client.
+ | KYC-08
+ | Account remains in ‘pending’ until approved; a test deposit up to [$X] may be allowed before approval [CONFIRM].
+ | Should
+ | No live trade possible while pending.
+ | 
+Client portal and funding
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | FND-01
+ | The client portal shows profile, KYC status, trading accounts, wallet balance, transactions, statements, documents and support chat.
+ | Must
+ | All items available on web and mobile.
+ | FND-02
+ | Deposits by card, bank wire and [LOCAL PAYMENT METHODS] through [PSP NAME(S)].
+ | Must
+ | Card deposits credited instantly; wires credited after finance confirmation.
+ | FND-03
+ | A deposit, withdrawal or transfer must never be processed twice, even after retries or double-clicks.
+ | Must
+ | Duplicate requests return the original result; no duplicate ledger entries.
+ | FND-04
+ | Withdrawals return to the original funding source first (card refunds up to the deposited amount), then to a verified bank account in the client's name.
+ | Must
+ | Third-party withdrawals are blocked.
+ | FND-05
+ | Withdrawals go through finance approval and are blocked if they would bring open positions below margin requirements.
+ | Must
+ | Approval queue shows amount, method and margin impact.
+ | FND-06
+ | Internal transfers between the wallet and trading accounts are instant.
+ | Must
+ | Transfer reflected in both balances within 1 second.
+ | FND-07
+ | Every money movement is recorded in a double-entry ledger with client money separated from company money; the ledger is reconciled daily to bank and PSP statements.
+ | Must
+ | Daily reconciliation report with zero unexplained breaks.
+ | FND-08
+ | Clients receive a receipt for every transaction and a monthly statement, downloadable as PDF.
+ | Must
+ | Statements include all trades, swaps, commissions and money movements.
+ | 
+7. Regulatory and compliance requirements
+KYC, CDD/EDD and record keeping per [AML LAW/REGULATION].
+Client categorisation and appropriateness per [APPLICABLE RULEBOOK].
+Negative balance protection for retail clients.
+Client money segregation and daily reconciliation.
+Payment-card data handled only by a PCI-DSS certified provider; Mena Markets never stores full card numbers.
+8. Non-functional requirements
+Area
+ | Requirement
+ | Security
+ | Identity documents and bank details encrypted at rest; never shown in logs.
+ | Availability
+ | Portal available 24/7 except planned maintenance.
+ | 9. Success measures (KPIs)
+Measure
+ | Target
+ | Automatic KYC approval rate
+ | [X]%
+ | Average onboarding time
+ | < [10] minutes
+ | Withdrawals paid within 1 business day
+ | [X]%
+ | 10. Assumptions, dependencies and constraints
+[KYC VENDOR] supports Arabic-script documents from MENA countries.
+PSPs support AED and USD settlement.
+11. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Minimum deposits, spreads and commissions
+ | Dealing / Business
+ | [DATE]
+ | 2
+ | Islamic account admin fee and terms
+ | Compliance (Sharia advisor)
+ | [DATE]
+ | 3
+ | Appropriateness fail rule
+ | Compliance
+ | [DATE]
+ | 4
+ | Local payment methods
+ | Finance
+ | [DATE]
+ | 5
+ | Corporate accounts in phase 1?
+ | Business owner
+ | [DATE]
+ | 12. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 

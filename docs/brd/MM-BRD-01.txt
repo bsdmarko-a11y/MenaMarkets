@@ -1,0 +1,215 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-01 · Services and Website
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-01
+ | Title
+ | Services and Website
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-00, MM-BRD-02, MM-BRD-03, MM-BRD-04, MM-BRD-05
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document defines the client services Mena Markets will offer and the business requirements for the public website that presents them.
+2. Background and business objectives
+The website is the main acquisition channel. It must explain the services, products, account types, platform and partnership program clearly, in English and Arabic, while meeting the regulator's rules on fair, clear and not misleading communication.
+Business objectives
+Convert website visitors to registered users at [X]% or better.
+Present every service, product and account type with accurate, regulator-approved information.
+Build trust with the MENA audience through Arabic content, Islamic accounts and local support.
+3. Scope
+In scope
+Service offering: trading on MenaTrader, Islamic accounts, market research, economic calendar, trading academy, demo accounts, multilingual support, partnership program
+Public website pages, navigation, legal documents and risk disclosures
+Lead capture and hand-over to registration (MM-BRD-02)
+Out of scope
+Paid advertising campaigns and SEO strategy (marketing plan)
+Third-party research licensing contracts
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Service offering
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | SRV-01
+ | Online execution of forex, bullion and energy CFDs on the MenaTrader platform.
+ | Must
+ | Service page lists products, platform, execution model and links to the order execution policy.
+ | SRV-02
+ | Islamic (swap-free) trading accounts for clients who request them.
+ | Must
+ | Service page explains swap-free terms and any admin fee per [ISLAMIC ACCOUNT TERMS].
+ | SRV-03
+ | Daily market analysis and news in English and Arabic.
+ | Should
+ | At least [1] analysis article per trading day, published in both languages.
+ | SRV-04
+ | Economic calendar showing upcoming releases, expected impact and previous values.
+ | Must
+ | Calendar updates automatically from [DATA PROVIDER] and is shown on the website and in MenaTrader.
+ | SRV-05
+ | Trading academy with beginner, intermediate and risk-management courses.
+ | Should
+ | At least [N] courses at launch; each course ends with a short quiz.
+ | SRV-06
+ | Free demo account with virtual funds and live prices.
+ | Must
+ | Visitor can open a demo account in under 2 minutes.
+ | SRV-07
+ | Client support by in-app chat, email and phone in English and Arabic.
+ | Must
+ | Support page shows channels and hours [SUPPORT HOURS].
+ | SRV-08
+ | Partnership program for Introducing Brokers and affiliates.
+ | Must
+ | Partnership page links to partner registration (MM-BRD-05).
+ | 
+Website
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | WEB-01
+ | The website must have these pages: Home, Services, Products (with one page per asset class), Account Types, Platform, Partnership, Education, Analysis, About Us, Legal Documents, Contact, Help Centre.
+ | Must
+ | Site map matches this list in both languages.
+ | WEB-02
+ | Each product page must show a live or delayed price list and link to its contract specification (MM-BRD-04).
+ | Must
+ | Prices update at least every [5] seconds; contract-spec link present for every instrument.
+ | WEB-03
+ | An account-type comparison table must show minimum deposit, spreads, commission, leverage, swap and Islamic availability.
+ | Must
+ | Values are read from the same configuration as the trading system.
+ | WEB-04
+ | A visitor must be able to start registration from every page.
+ | Must
+ | ‘Open account’ and ‘Try demo’ buttons visible in the header.
+ | WEB-05
+ | Country detection must block or redirect visitors from restricted jurisdictions.
+ | Must
+ | Visitors from [RESTRICTED COUNTRIES] cannot start registration and see an explanatory page.
+ | WEB-06
+ | All legal documents must be published with version number and effective date, with previous versions available on request.
+ | Must
+ | Legal page lists each document, version and date.
+ | WEB-07
+ | Marketing claims (spreads ‘from’, execution speed, awards) must be approved by compliance before publication.
+ | Must
+ | Content workflow requires compliance approval before a page goes live.
+ | WEB-08
+ | Cookie consent and privacy notice must meet [APPLICABLE DATA PROTECTION LAW].
+ | Must
+ | Non-essential cookies load only after consent.
+ | WEB-09
+ | Website must load in under [2.5] seconds (largest content) on a mid-range phone on 4G.
+ | Should
+ | Measured by Lighthouse/Core Web Vitals.
+ | 
+6. Regulatory and compliance requirements
+All marketing must be fair, clear and not misleading, and give balanced information about risk next to any reference to potential benefits.
+The standard CFD risk warning must be prominent on every page and promotional item.
+No promotion, bonus or incentive may be offered unless permitted by [REGULATOR NAME] rules [CONFIRM BONUS POLICY].
+Testimonials and partner content must be approved by compliance before publication.
+7. Non-functional requirements
+Area
+ | Requirement
+ | Languages
+ | English and Arabic at launch; structure ready for [FRENCH] later.
+ | SEO
+ | Server-rendered pages with language-specific URLs and hreflang tags.
+ | CMS
+ | Marketing can publish content without developer help, subject to compliance approval.
+ | 8. Success measures (KPIs)
+Measure
+ | Target
+ | Visitor to registration rate
+ | [X]%
+ | Demo to live conversion
+ | [X]%
+ | Bounce rate on product pages
+ | < [X]%
+ | 9. Assumptions, dependencies and constraints
+Content in Arabic is produced by a professional financial translator.
+Research content is produced in-house or licensed from [RESEARCH PROVIDER].
+10. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Bonus/promotion policy
+ | Compliance
+ | [DATE]
+ | 2
+ | Research and calendar data provider
+ | Marketing
+ | [DATE]
+ | 3
+ | Website domain
+ | Marketing
+ | [DATE]
+ | 11. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 

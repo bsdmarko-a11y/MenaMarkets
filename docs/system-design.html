@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mena Markets system design</title>
+<meta name="claude:search" content="System design diagram for the Mena Markets FX and CFD broker platform. It shows the browser app, the single Node.js process with its five modules, the core kernel, the WebSocket hub and the storage layer, followed by the order path, where each of the five hard rules is enforced, and the scale-out path. A navy and gold architecture diagram with supporting tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one wide layered diagram (browser, process, storage) read top to bottom, then three short reference blocks. */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #0f1b33;
+  --muted: #56617a;
+  --line: #c3cbdb;
+  --accent: #a06f06;
+  --accent-soft: #f6ecd0;
+  --font-display: "Archivo", "Segoe UI", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1322;
+    --surface: #141f36;
+    --ink: #e8ecf5;
+    --muted: #9ba7c1;
+    --line: #37466b;
+    --accent: #e3b541;
+    --accent-soft: #3a2f10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1322;
+  --surface: #141f36;
+  --ink: #e8ecf5;
+  --muted: #9ba7c1;
+  --line: #37466b;
+  --accent: #e3b541;
+  --accent-soft: #3a2f10;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+header { display: flex; flex-direction: column; gap: 10px; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.canvas {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.canvas svg { display: block; width: 100%; min-width: 780px; height: auto; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 76ch; }
+figcaption .key {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  vertical-align: middle;
+  margin-inline-end: 4px;
+}
+.key.dash { border-top: 1.5px dashed var(--muted); }
+.key.gold { border-top: 3px solid var(--accent); }
+
+/* SVG parts */
+.d-text { fill: var(--ink); font-family: var(--font-body); font-size: 11px; }
+.d-name { fill: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; }
+.d-mono { fill: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.d-sub { fill: var(--muted); font-family: var(--font-body); font-size: 11px; }
+.d-box { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.d-soft { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.d-zone { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.d-bus { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
+.d-sim { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.d-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.d-line { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.d-head { fill: var(--ink); }
+
+/* Order path */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+.steps li::before {
+  content: counter(step);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.steps strong { display: block; font-weight: 600; }
+.steps span { color: var(--muted); }
+.note { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.9rem; }
+th, td { text-align: start; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.8rem;
+  background: var(--bg);
+}
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.num { color: var(--accent); font-family: var(--font-display); font-weight: 700; }
+
+@media (max-width: 720px) {
+  .steps { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mena Markets system design</h1>
+    <p class="lede">An online FX and CFD broker built as a modular monolith. One Node.js process serves the API, the live price stream, the trading engine and the background jobs, so every order, ledger posting and stop-out is a single serialised step.</p>
+  </header>
+
+  <section aria-labelledby="h-arch">
+    <h2 id="h-arch">Architecture</h2>
+    <figure>
+      <div class="canvas">
+        <svg viewBox="0 0 1000 800" role="img" aria-label="The browser app talks to one Node.js process over HTTPS and a WebSocket. Inside the process, Fastify routes requests to five modules that communicate only through service contracts and an event bus, and all writes go through a core kernel to SQLite, an encrypted document store and one config file.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" class="d-head"/>
+            </marker>
+          </defs>
+
+          <!-- Browser -->
+          <rect x="40" y="20" width="920" height="100" rx="6" class="d-box"/>
+          <text x="56" y="44" class="d-name">Browser: React 18 single-page app, English and Arabic (right to left)</text>
+          <g>
+            <rect x="55" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <rect x="205" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <rect x="355" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <rect x="505" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <rect x="655" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <rect x="805" y="60" width="140" height="42" rx="4" class="d-soft"/>
+            <text x="125" y="85" text-anchor="middle" class="d-text">Public website</text>
+            <text x="275" y="85" text-anchor="middle" class="d-text">Client portal, wallet</text>
+            <text x="425" y="85" text-anchor="middle" class="d-text">MenaTrader</text>
+            <text x="575" y="85" text-anchor="middle" class="d-text">IB partner portal</text>
+            <text x="725" y="85" text-anchor="middle" class="d-text">Back office</text>
+            <text x="875" y="85" text-anchor="middle" class="d-text">Hard-rules report</text>
+          </g>
+
+          <!-- Browser to process -->
+          <line x1="435" y1="120" x2="435" y2="226" class="d-line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          <text x="446" y="150" class="d-mono">HTTPS /api/*</text>
+          <text x="446" y="166" class="d-sub">Bearer session, Idempotency-Key on money</text>
+          <line x1="900" y1="120" x2="900" y2="226" class="d-line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          <text x="889" y="150" text-anchor="end" class="d-mono">WebSocket /ws</text>
+          <text x="889" y="166" text-anchor="end" class="d-sub">prices, alerts, dealing</text>
+
+          <!-- Process boundary -->
+          <rect x="40" y="190" width="920" height="436" rx="8" class="d-zone"/>
+          <text x="56" y="212" class="d-sub">One Node.js process, modular monolith, port 4000</text>
+
+          <!-- Fastify -->
+          <rect x="60" y="228" width="750" height="50" rx="6" class="d-box"/>
+          <text x="435" y="249" text-anchor="middle" class="d-name">Fastify 5 API</text>
+          <text x="435" y="266" text-anchor="middle" class="d-sub">requireAuth · requireRole · idempotent(scope, key) · ownership check on every id</text>
+
+          <!-- Routes bracket -->
+          <line x1="435" y1="278" x2="435" y2="298" class="d-line"/>
+          <line x1="129" y1="298" x2="741" y2="298" class="d-line"/>
+          <text x="446" y="293" class="d-sub">module routes</text>
+          <line x1="129" y1="298" x2="129" y2="316" class="d-line" marker-end="url(#arrow)"/>
+          <line x1="282" y1="298" x2="282" y2="316" class="d-line" marker-end="url(#arrow)"/>
+          <line x1="435" y1="298" x2="435" y2="316" class="d-line" marker-end="url(#arrow)"/>
+          <line x1="588" y1="298" x2="588" y2="316" class="d-line" marker-end="url(#arrow)"/>
+          <line x1="741" y1="298" x2="741" y2="316" class="d-line" marker-end="url(#arrow)"/>
+
+          <!-- Modules -->
+          <rect x="60" y="318" width="138" height="96" rx="6" class="d-box"/>
+          <text x="129" y="340" text-anchor="middle" class="d-mono">identity</text>
+          <text x="129" y="357" text-anchor="middle" class="d-sub">login + TOTP, KYC,</text>
+          <text x="129" y="371" text-anchor="middle" class="d-sub">roles, access log</text>
+          <rect x="68" y="382" width="122" height="22" rx="11" class="d-sim"/>
+          <text x="129" y="397" text-anchor="middle" class="d-sub">KYC, screening: sim</text>
+
+          <rect x="213" y="318" width="138" height="96" rx="6" class="d-box"/>
+          <text x="282" y="340" text-anchor="middle" class="d-mono">funding</text>
+          <text x="282" y="357" text-anchor="middle" class="d-sub">wallet, deposits,</text>
+          <text x="282" y="371" text-anchor="middle" class="d-sub">withdrawals, statements</text>
+          <rect x="221" y="382" width="122" height="22" rx="11" class="d-sim"/>
+          <text x="282" y="397" text-anchor="middle" class="d-sub">card PSP: test mode</text>
+
+          <rect x="366" y="318" width="138" height="96" rx="6" class="d-box"/>
+          <text x="435" y="340" text-anchor="middle" class="d-mono">trading</text>
+          <text x="435" y="357" text-anchor="middle" class="d-sub">orders, fills, margin,</text>
+          <text x="435" y="371" text-anchor="middle" class="d-sub">stop-out, swaps</text>
+          <rect x="374" y="382" width="122" height="22" rx="11" class="d-sim"/>
+          <text x="435" y="397" text-anchor="middle" class="d-sub">PriceFeed: simulator</text>
+
+          <rect x="519" y="318" width="138" height="96" rx="6" class="d-box"/>
+          <text x="588" y="340" text-anchor="middle" class="d-mono">partners</text>
+          <text x="588" y="357" text-anchor="middle" class="d-sub">referrals, IB rebates,</text>
+          <text x="588" y="371" text-anchor="middle" class="d-sub">CPA, payouts</text>
+
+          <rect x="672" y="318" width="138" height="96" rx="6" class="d-box"/>
+          <text x="741" y="340" text-anchor="middle" class="d-mono">backoffice</text>
+          <text x="741" y="357" text-anchor="middle" class="d-sub">review queues, dealing</text>
+          <text x="741" y="371" text-anchor="middle" class="d-sub">view, config, chat</text>
+
+          <!-- Modules to bus -->
+          <line x1="129" y1="414" x2="129" y2="434" class="d-line"/>
+          <line x1="282" y1="414" x2="282" y2="434" class="d-line"/>
+          <line x1="435" y1="414" x2="435" y2="434" class="d-line"/>
+          <line x1="588" y1="414" x2="588" y2="434" class="d-line"/>
+          <line x1="741" y1="414" x2="741" y2="434" class="d-line"/>
+
+          <!-- Bus -->
+          <rect x="60" y="434" width="750" height="32" rx="16" class="d-bus"/>
+          <text x="435" y="454" text-anchor="middle" class="d-text">Service contracts + synchronous event bus: modules never import each other</text>
+
+          <!-- Bus to core -->
+          <line x1="435" y1="466" x2="435" y2="504" class="d-line" marker-end="url(#arrow)"/>
+          <text x="446" y="489" class="d-sub">all data, money and alerts go through core</text>
+
+          <!-- Core kernel -->
+          <rect x="60" y="506" width="750" height="98" rx="6" class="d-box"/>
+          <text x="72" y="522" class="d-sub">core kernel</text>
+
+          <rect x="72" y="530" width="106" height="62" rx="4" class="d-accent"/>
+          <text x="125" y="549" text-anchor="middle" class="d-mono">ledger</text>
+          <text x="125" y="565" text-anchor="middle" class="d-sub">double entry,</text>
+          <text x="125" y="579" text-anchor="middle" class="d-sub">idempotency keys</text>
+
+          <rect x="196" y="530" width="106" height="62" rx="4" class="d-soft"/>
+          <text x="249" y="549" text-anchor="middle" class="d-mono">audit</text>
+          <text x="249" y="565" text-anchor="middle" class="d-sub">append-only,</text>
+          <text x="249" y="579" text-anchor="middle" class="d-sub">hash-chained</text>
+
+          <rect x="320" y="530" width="106" height="62" rx="4" class="d-soft"/>
+          <text x="373" y="549" text-anchor="middle" class="d-mono">jobs</text>
+          <text x="373" y="565" text-anchor="middle" class="d-sub">durable retries,</text>
+          <text x="373" y="579" text-anchor="middle" class="d-sub">daily schedules</text>
+
+          <rect x="444" y="530" width="106" height="62" rx="4" class="d-soft"/>
+          <text x="497" y="549" text-anchor="middle" class="d-mono">crypto, logger</text>
+          <text x="497" y="565" text-anchor="middle" class="d-sub">AES-256-GCM,</text>
+          <text x="497" y="579" text-anchor="middle" class="d-sub">log redaction</text>
+
+          <rect x="568" y="530" width="106" height="62" rx="4" class="d-soft"/>
+          <text x="621" y="549" text-anchor="middle" class="d-mono">notifications</text>
+          <text x="621" y="565" text-anchor="middle" class="d-sub">in-app alerts,</text>
+          <text x="621" y="579" text-anchor="middle" class="d-sub">no email or SMS</text>
+
+          <rect x="692" y="530" width="106" height="62" rx="4" class="d-soft"/>
+          <text x="745" y="549" text-anchor="middle" class="d-mono">priceCache</text>
+          <text x="745" y="565" text-anchor="middle" class="d-sub">latest bid/ask,</text>
+          <text x="745" y="579" text-anchor="middle" class="d-sub">tick listeners</text>
+
+          <!-- Core to hub -->
+          <line x1="810" y1="561" x2="858" y2="561" class="d-line" marker-end="url(#arrow)"/>
+          <text x="835" y="553" text-anchor="middle" class="d-sub">push</text>
+
+          <!-- Hub -->
+          <rect x="860" y="228" width="80" height="376" rx="6" class="d-box"/>
+          <text x="900" y="396" text-anchor="middle" class="d-mono">hub</text>
+          <text x="900" y="414" text-anchor="middle" class="d-sub">WebSocket</text>
+          <text x="900" y="428" text-anchor="middle" class="d-sub">fan-out, one</text>
+          <text x="900" y="442" text-anchor="middle" class="d-sub">frame per</text>
+          <text x="900" y="456" text-anchor="middle" class="d-sub">tick batch</text>
+
+          <!-- Core to storage -->
+          <line x1="290" y1="604" x2="290" y2="678" class="d-line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          <text x="301" y="657" class="d-sub">SQL, one transaction per step</text>
+          <line x1="635" y1="604" x2="635" y2="678" class="d-line" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+          <text x="646" y="657" class="d-sub">encrypted bytes</text>
+          <line x1="845" y1="678" x2="845" y2="628" class="d-line" marker-end="url(#arrow)"/>
+          <text x="856" y="657" class="d-sub">cfg() reads</text>
+
+          <!-- Storage -->
+          <rect x="60" y="680" width="460" height="92" rx="6" class="d-box"/>
+          <text x="76" y="702" class="d-name">SQLite (WAL), one file, reached only through core/db.ts</text>
+          <text x="76" y="722" class="d-sub">core: ledger_entries, ledger_lines, ledger_balances, audit_log, jobs</text>
+          <text x="76" y="738" class="d-sub">module tables: identity, funding, trading, partners, back office</text>
+          <text x="76" y="754" class="d-sub">triggers forbid UPDATE and DELETE on ledger and audit rows</text>
+
+          <rect x="540" y="680" width="190" height="92" rx="6" class="d-box"/>
+          <text x="556" y="702" class="d-name">KYC document store</text>
+          <text x="556" y="722" class="d-sub">ID and address files,</text>
+          <text x="556" y="738" class="d-sub">encrypted before they</text>
+          <text x="556" y="754" class="d-sub">touch disk</text>
+
+          <rect x="750" y="680" width="190" height="92" rx="6" class="d-box"/>
+          <text x="766" y="702" class="d-name">business.config.json</text>
+          <text x="766" y="722" class="d-sub">instruments, leverage caps,</text>
+          <text x="766" y="738" class="d-sub">fees, risk levels,</text>
+          <text x="766" y="754" class="d-sub">owner placeholders</text>
+        </svg>
+      </div>
+      <figcaption>
+        Requests enter through Fastify, live data leaves through the hub, and nothing reaches storage except through the core kernel.
+        <span class="key gold"></span>The ledger is the only place a balance can change.
+        <span class="key dash"></span>Dashed pills are simulators behind an interface, to be swapped for a real liquidity feed, payment provider and KYC vendor.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-order">
+    <h2 id="h-order">Order path</h2>
+    <ol class="steps">
+      <li><strong>Validate</strong><span>Session, ownership, trading hours, and the KYC gate for live accounts.</span></li>
+      <li><strong>Price</strong><span>Latest bid and ask from <code>priceCache</code>, with the account-type mark-up.</span></li>
+      <li><strong>Margin check</strong><span>In-memory account state, leverage capped by client category.</span></li>
+      <li><strong>One transaction</strong><span>Order, fill, position and ledger posting commit together in SQLite.</span></li>
+      <li><strong>Reply and push</strong><span>HTTP response, then the fill alert and account summary over <code>/ws</code>.</span></li>
+    </ol>
+    <p class="note">There is no network hop and no <code>await</code> between the check and the write. A repeated <code>clientOrderId</code> returns the original result, so an order cannot fill twice.</p>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">Where each hard rule is enforced</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Rule</th><th scope="col">Component</th><th scope="col">Mechanism</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="num">1</span> KYC before money</td>
+            <td><code>identity</code>, <code>funding</code>, <code>trading</code></td>
+            <td>One gate, <code>liveTradingAllowed</code>, checked inside the same transaction as each fill and deposit. Margin uses the lower of account leverage and the category cap on every order.</td>
+          </tr>
+          <tr>
+            <td><span class="num">2</span> Booked exactly once</td>
+            <td><code>ledger</code>, Fastify</td>
+            <td>Every movement is one <code>post()</code> with a deterministic idempotency key. Database triggers block edits to past entries, and client money is a separate ledger domain reconciled nightly.</td>
+          </tr>
+          <tr>
+            <td><span class="num">3</span> Fast at news</td>
+            <td><code>trading</code>, <code>priceCache</code>, <code>hub</code></td>
+            <td>Synchronous in-process order path. Ticks are batched into one pre-serialised frame for all subscribers, and slow sockets are skipped. Targets: 5,000 streams, 500 orders a second, under 100 ms.</td>
+          </tr>
+          <tr>
+            <td><span class="num">4</span> Never below zero</td>
+            <td><code>trading</code>, <code>ledger</code></td>
+            <td>Each tick re-marks accounts holding that symbol. Margin call at 100%, stop-out at 50% closing the biggest loss first, then a ledger reset to zero if a gap leaves a retail balance negative.</td>
+          </tr>
+          <tr>
+            <td><span class="num">5</span> Data kept safe</td>
+            <td><code>crypto</code>, <code>logger</code>, <code>audit</code></td>
+            <td>Documents and bank details encrypted with AES-256-GCM, cards stored as provider token and last four digits, logs redacted, role checks on every route, every staff read recorded.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-scale">
+    <h2 id="h-scale">Scale-out path</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Part</th><th scope="col">Today</th><th scope="col">Later, behind the same interface</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Database</td><td>SQLite through <code>core/db.ts</code></td><td>Postgres</td></tr>
+          <tr><td>Price cache</td><td>Process-local map</td><td>Redis</td></tr>
+          <tr><td>Live push</td><td>In-process hub</td><td>Redis or NATS pub/sub across nodes</td></tr>
+          <tr><td>Background jobs</td><td>Durable <code>jobs</code> table with backoff</td><td>BullMQ or Temporal</td></tr>
+          <tr><td>Master key</td><td><code>MM_MASTER_KEY</code> environment variable</td><td>Key management service</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

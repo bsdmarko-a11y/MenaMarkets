@@ -1,0 +1,134 @@
+{
+  "_readme": "SINGLE SOURCE OF BUSINESS PARAMETERS (GEN-06). Owned by compliance. Text in [SQUARE BRACKETS] is a placeholder the owner must fill in. Numeric values listed under 'unconfirmed' are working defaults that the UI renders in [brackets] until the owner confirms them (remove the path from 'unconfirmed'). Staff edits made in the back office are stored as audited overrides on top of this file.",
+
+  "legal": {
+    "entityName": "[MENA MARKETS LEGAL ENTITY NAME]",
+    "regulatorName": "[REGULATOR NAME]",
+    "licenceNumber": "[LICENCE NUMBER]",
+    "registeredOffice": "[ADDRESS]",
+    "retailLossPercent": "[XX]",
+    "supportHours": "[SUPPORT HOURS]",
+    "applicableRulebook": "[APPLICABLE RULEBOOK]",
+    "dataProtectionLaw": "[APPLICABLE DATA PROTECTION LAW]",
+    "permittedCountries": "[PERMITTED COUNTRIES LIST]",
+    "restrictedCountries": ["[RESTRICTED COUNTRIES]"],
+    "clientMoneyBanks": "[BANK(S)]",
+    "pspNames": "[PSP NAME(S)]",
+    "lpNames": "[LP NAME(S)]",
+    "kycVendor": "[KYC VENDOR]",
+    "fiuName": "[FIU NAME]",
+    "recordRetentionYears": "[N]",
+    "executionModel": "[MARKET EXECUTION, A-BOOK/B-BOOK/HYBRID – CONFIRM]",
+    "islamicAccountTerms": "[ISLAMIC ACCOUNT TERMS]",
+    "bonusPolicy": "[CONFIRM BONUS POLICY]",
+    "websiteDomain": "[WEBSITE DOMAIN]"
+  },
+
+  "riskWarning": {
+    "en": "CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. {pct}% of retail investor accounts lose money when trading CFDs with this provider. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.",
+    "ar": "عقود الفروقات أدوات مالية معقدة وتنطوي على مخاطر عالية بخسارة الأموال بسرعة بسبب الرافعة المالية. {pct}% من حسابات المستثمرين الأفراد تخسر أموالها عند تداول عقود الفروقات مع هذا المزوّد. يجب أن تفكر فيما إذا كنت تفهم كيفية عمل عقود الفروقات وما إذا كنت قادراً على تحمّل المخاطر العالية بخسارة أموالك."
+  },
+
+  "currencies": ["USD", "EUR", "AED"],
+  "fixedRates": { "USDAED": 3.6725 },
+
+  "accountTypes": {
+    "standard": { "minDepositMinor": 10000, "spreadFromPips": 1.2, "commissionPerLotPerSideMinor": 0, "swap": true, "currencies": ["USD", "EUR", "AED"] },
+    "raw":      { "minDepositMinor": 50000, "spreadFromPips": 0.0, "commissionPerLotPerSideMinor": 350, "swap": true, "currencies": ["USD", "EUR", "AED"] },
+    "islamic":  { "baseTypes": ["standard", "raw"], "swap": false, "adminFeePerLotPerNightMinor": 0, "adminFeeAfterNights": 0 },
+    "demo":     { "virtualBalanceMinor": 1000000, "currency": "USD", "expireAfterInactiveDays": 30 },
+    "maxAccountsPerClient": 5
+  },
+
+  "leverageCaps": {
+    "retail":       { "fx_major": 30,  "fx_minor": 20,  "fx_exotic": 20, "gold": 20,  "silver": 10, "energy": 10 },
+    "professional": { "fx_major": 200, "fx_minor": 100, "fx_exotic": 50, "gold": 100, "silver": 50, "energy": 50 }
+  },
+
+  "risk": {
+    "marginCallLevelPct": 100,
+    "stopOutLevelPct": 50,
+    "negativeBalanceProtection": { "retail": true, "professional": false },
+    "rolloverTimeUtc": "21:00",
+    "tripleSwapWeekday": 3,
+    "minLot": 0.01,
+    "maxLotPerOrder": 50,
+    "newsSpreadMultiplier": 3
+  },
+
+  "limits": {
+    "preKycTestDepositMinor": 5000,
+    "minWithdrawalMinor": 1000,
+    "partnerMinPayoutMinor": 5000,
+    "eddThresholdMinor": 1000000,
+    "loginAttemptsPer15Min": 8,
+    "signupAttemptsPerHourPerIp": 10
+  },
+
+  "appropriateness": { "passScore": 6, "maxScore": 10, "failRule": "demo_only" },
+
+  "partners": {
+    "ibRebatePerLotMinor": {
+      "standard": { "fx": 600, "bullion": 800, "energy": 500 },
+      "raw":      { "fx": 200, "bullion": 200, "energy": 200 }
+    },
+    "masterSharePct": 20,
+    "maxLevels": 2,
+    "affiliateCpaMinor": 20000,
+    "affiliateMinFirstDepositMinor": 25000,
+    "antiAbuseMinHoldSeconds": 60,
+    "payoutFrequency": "daily",
+    "commissionCurrency": "USD"
+  },
+
+  "instruments": {
+    "EURUSD": { "name": "Euro / US Dollar",              "class": "fx_major",  "base": "EUR", "quote": "USD", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.1, "standardMarkupPips": 1.1, "swapLongPips": -0.65, "swapShortPips": 0.12, "hours": "fx",      "refPrice": 1.0850 },
+    "GBPUSD": { "name": "British Pound / US Dollar",     "class": "fx_major",  "base": "GBP", "quote": "USD", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.3, "standardMarkupPips": 1.1, "swapLongPips": -0.35, "swapShortPips": -0.25, "hours": "fx",     "refPrice": 1.2700 },
+    "USDJPY": { "name": "US Dollar / Japanese Yen",      "class": "fx_major",  "base": "USD", "quote": "JPY", "contractSize": 100000, "digits": 3, "pipSize": 0.01,   "rawSpreadPips": 0.2, "standardMarkupPips": 1.1, "swapLongPips": 1.10,  "swapShortPips": -2.10, "hours": "fx",     "refPrice": 151.20 },
+    "USDCHF": { "name": "US Dollar / Swiss Franc",       "class": "fx_major",  "base": "USD", "quote": "CHF", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.3, "standardMarkupPips": 1.2, "swapLongPips": 0.55,  "swapShortPips": -1.20, "hours": "fx",     "refPrice": 0.8830 },
+    "AUDUSD": { "name": "Australian Dollar / US Dollar", "class": "fx_major",  "base": "AUD", "quote": "USD", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.2, "standardMarkupPips": 1.2, "swapLongPips": -0.25, "swapShortPips": -0.05, "hours": "fx",     "refPrice": 0.6580 },
+    "USDCAD": { "name": "US Dollar / Canadian Dollar",   "class": "fx_major",  "base": "USD", "quote": "CAD", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.3, "standardMarkupPips": 1.2, "swapLongPips": 0.10,  "swapShortPips": -0.60, "hours": "fx",     "refPrice": 1.3620 },
+    "NZDUSD": { "name": "New Zealand Dollar / US Dollar","class": "fx_major",  "base": "NZD", "quote": "USD", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.4, "standardMarkupPips": 1.3, "swapLongPips": -0.15, "swapShortPips": -0.15, "hours": "fx",     "refPrice": 0.6020 },
+
+    "EURGBP": { "name": "Euro / British Pound",          "class": "fx_minor",  "base": "EUR", "quote": "GBP", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.4, "standardMarkupPips": 1.3, "swapLongPips": -0.50, "swapShortPips": 0.05, "hours": "fx",      "refPrice": 0.8540 },
+    "EURJPY": { "name": "Euro / Japanese Yen",           "class": "fx_minor",  "base": "EUR", "quote": "JPY", "contractSize": 100000, "digits": 3, "pipSize": 0.01,   "rawSpreadPips": 0.5, "standardMarkupPips": 1.4, "swapLongPips": 0.60,  "swapShortPips": -1.60, "hours": "fx",     "refPrice": 164.05 },
+    "GBPJPY": { "name": "British Pound / Japanese Yen",  "class": "fx_minor",  "base": "GBP", "quote": "JPY", "contractSize": 100000, "digits": 3, "pipSize": 0.01,   "rawSpreadPips": 0.8, "standardMarkupPips": 1.6, "swapLongPips": 1.20,  "swapShortPips": -2.60, "hours": "fx",     "refPrice": 192.00 },
+    "EURCHF": { "name": "Euro / Swiss Franc",            "class": "fx_minor",  "base": "EUR", "quote": "CHF", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 0.6, "standardMarkupPips": 1.4, "swapLongPips": 0.10,  "swapShortPips": -0.70, "hours": "fx",     "refPrice": 0.9580 },
+    "AUDJPY": { "name": "Australian Dollar / Japanese Yen","class": "fx_minor","base": "AUD", "quote": "JPY", "contractSize": 100000, "digits": 3, "pipSize": 0.01,   "rawSpreadPips": 0.6, "standardMarkupPips": 1.5, "swapLongPips": 0.70,  "swapShortPips": -1.70, "hours": "fx",     "refPrice": 99.50 },
+
+    "USDTRY": { "name": "US Dollar / Turkish Lira",      "class": "fx_exotic", "base": "USD", "quote": "TRY", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 80,  "standardMarkupPips": 40,  "swapLongPips": -450,  "swapShortPips": 180,  "hours": "fx",      "refPrice": 34.2500 },
+    "EURTRY": { "name": "Euro / Turkish Lira",           "class": "fx_exotic", "base": "EUR", "quote": "TRY", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 110, "standardMarkupPips": 50,  "swapLongPips": -520,  "swapShortPips": 200,  "hours": "fx",      "refPrice": 37.1600 },
+    "USDZAR": { "name": "US Dollar / South African Rand","class": "fx_exotic", "base": "USD", "quote": "ZAR", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 60,  "standardMarkupPips": 30,  "swapLongPips": -32,   "swapShortPips": 12,   "hours": "fx",      "refPrice": 18.1500 },
+    "USDMXN": { "name": "US Dollar / Mexican Peso",      "class": "fx_exotic", "base": "USD", "quote": "MXN", "contractSize": 100000, "digits": 5, "pipSize": 0.0001, "rawSpreadPips": 50,  "standardMarkupPips": 30,  "swapLongPips": -45,   "swapShortPips": 18,   "hours": "fx",      "refPrice": 17.0500 },
+
+    "XAUUSD": { "name": "Gold / US Dollar",              "class": "gold",      "base": "XAU", "quote": "USD", "contractSize": 100,    "digits": 2, "pipSize": 0.1,    "rawSpreadPips": 1.2, "standardMarkupPips": 1.8, "swapLongPips": -3.50, "swapShortPips": 1.20, "hours": "bullion", "refPrice": 2650.00 },
+    "XAGUSD": { "name": "Silver / US Dollar",            "class": "silver",    "base": "XAG", "quote": "USD", "contractSize": 5000,   "digits": 3, "pipSize": 0.01,   "rawSpreadPips": 1.5, "standardMarkupPips": 1.5, "swapLongPips": -0.40, "swapShortPips": 0.10, "hours": "bullion", "refPrice": 31.200 },
+
+    "UKOIL":  { "name": "Brent Crude Oil",               "class": "energy",    "base": "UKOIL","quote": "USD", "contractSize": 1000,  "digits": 2, "pipSize": 0.01,   "rawSpreadPips": 3,   "standardMarkupPips": 2,   "swapLongPips": -1.20, "swapShortPips": 0.30, "hours": "energy",  "refPrice": 74.20 },
+    "USOIL":  { "name": "WTI Crude Oil",                 "class": "energy",    "base": "USOIL","quote": "USD", "contractSize": 1000,  "digits": 2, "pipSize": 0.01,   "rawSpreadPips": 3,   "standardMarkupPips": 2,   "swapLongPips": -1.10, "swapShortPips": 0.25, "hours": "energy",  "refPrice": 70.50 },
+    "NGAS":   { "name": "Natural Gas",                   "class": "energy",    "base": "NGAS", "quote": "USD", "contractSize": 10000, "digits": 3, "pipSize": 0.001,  "rawSpreadPips": 6,   "standardMarkupPips": 4,   "swapLongPips": -2.50, "swapShortPips": 0.60, "hours": "energy",  "refPrice": 3.150 }
+  },
+
+  "tradingHours": {
+    "_note": "Server time = UTC. day: 0=Sunday … 6=Saturday. Each session is [openDay, 'HH:MM', closeDay, 'HH:MM']. dailyBreak is [from, to] applied every day. Set enforce=false to let the demo/simulator trade around the clock.",
+    "enforce": false,
+    "fx":      { "sessions": [[1, "00:00", 5, "23:55"]], "dailyBreak": null },
+    "bullion": { "sessions": [[1, "01:00", 5, "23:55"]], "dailyBreak": ["22:00", "23:00"] },
+    "energy":  { "sessions": [[1, "01:00", 5, "22:00"]], "dailyBreak": ["22:00", "23:00"] },
+    "holidays": []
+  },
+
+  "unconfirmed": [
+    "accountTypes.standard.minDepositMinor", "accountTypes.standard.spreadFromPips",
+    "accountTypes.raw.minDepositMinor", "accountTypes.raw.spreadFromPips", "accountTypes.raw.commissionPerLotPerSideMinor",
+    "accountTypes.islamic.adminFeePerLotPerNightMinor", "accountTypes.islamic.adminFeeAfterNights",
+    "accountTypes.demo.virtualBalanceMinor", "accountTypes.demo.expireAfterInactiveDays", "accountTypes.maxAccountsPerClient",
+    "leverageCaps.retail", "leverageCaps.professional",
+    "risk.marginCallLevelPct", "risk.stopOutLevelPct", "risk.rolloverTimeUtc", "risk.tripleSwapWeekday", "risk.minLot", "risk.maxLotPerOrder",
+    "limits.preKycTestDepositMinor", "limits.minWithdrawalMinor", "limits.partnerMinPayoutMinor", "limits.eddThresholdMinor",
+    "appropriateness.passScore", "appropriateness.failRule",
+    "partners.ibRebatePerLotMinor", "partners.masterSharePct", "partners.affiliateCpaMinor", "partners.affiliateMinFirstDepositMinor",
+    "partners.antiAbuseMinHoldSeconds", "partners.payoutFrequency",
+    "instruments", "tradingHours"
+  ]
+}

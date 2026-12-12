@@ -1,0 +1,247 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-05 · Partnership and IB Program
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-05
+ | Title
+ | Partnership and IB Program
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-00, MM-BRD-01, MM-BRD-02, MM-BRD-03, MM-BRD-04
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document defines the business requirements for the Mena Markets partnership program, made up of an Introducing Broker (IB) program, including multi-level IBs, and an affiliate (CPA) program.
+2. Background and business objectives
+Partners are a key acquisition channel in the MENA market. The program must be simple to join, pay partners accurately and on time, and keep Mena Markets compliant with rules on introducers, marketing and conflicts of interest.
+Business objectives
+Sign [N] active IBs in the first [12] months.
+Source [X]% of new funded clients through partners.
+Calculate and pay partner commissions with zero errors.
+3. Scope
+In scope
+Partner registration and due diligence
+Referral tracking
+IB rebates per lot, master IB / sub-IB structure
+Affiliate CPA payments
+Partner portal, reports, payouts
+Back-office partner management
+Out of scope
+White-label partner brokers in phase 1
+Revenue-share (spread share) plans [CONFIRM]
+Fund managers / PAMM
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Partner plans
+(placeholder rates set in configuration)
+Plan
+ | Who it is for
+ | How the partner earns
+ | Paid
+ | Introducing Broker (IB)
+ | Educators, signal providers, local agents who bring trading clients
+ | Rebate per lot traded by referred clients: FX [$X], bullion [$Y], energies [$Z]; Raw accounts [$R]
+ | [Daily / weekly]
+ | Master IB
+ | IBs who recruit other IBs
+ | Own rebates plus [N]% of each sub-IB's rebates (two levels max)
+ | [Daily / weekly]
+ | Affiliate (CPA)
+ | Websites, influencers, media
+ | One-time [$CPA] per referred client who deposits at least [$X] and trades [N] lots within [30] days
+ | Monthly
+ | 6. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Partner onboarding
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | PRT-01
+ | Partners register online as an individual or company and choose a plan.
+ | Must
+ | Registration available in English and Arabic.
+ | PRT-02
+ | Partners complete KYC/KYB, sign the partner agreement, and are approved by compliance before earning.
+ | Must
+ | No commission is paid to an unapproved partner.
+ | PRT-03
+ | Partners who give investment advice or operate in certain countries must hold any required licence [CONFIRM RULES]; this is checked at onboarding.
+ | Must
+ | Licence evidence stored where required.
+ | PRT-04
+ | Partners must use only compliance-approved marketing materials and must show the risk warning.
+ | Must
+ | Marketing library in the portal; breaches can suspend the partner.
+ | 
+Tracking and commissions
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | COM-01
+ | Each partner gets unique referral links, codes and campaign tags.
+ | Must
+ | Links work on website and app registration.
+ | COM-02
+ | A client is linked to the first valid partner referral for life, unless compliance approves a transfer.
+ | Must
+ | Attribution rule configurable; transfers logged.
+ | COM-03
+ | IB rebates are calculated per closed lot by asset class and account type, from configuration.
+ | Must
+ | Rebate statement reconciles to client trade history.
+ | COM-04
+ | Master IBs earn a configurable share of sub-IB rebates; maximum depth [2] levels.
+ | Must
+ | Tree view shows each level's earnings.
+ | COM-05
+ | Affiliate CPA is paid once per qualifying client after the qualification conditions are met.
+ | Must
+ | No duplicate CPA for the same client.
+ | COM-06
+ | Every commission is booked exactly once in the ledger, including for trades closed by stop-out.
+ | Must
+ | Duplicate run of the commission job creates no extra entries.
+ | COM-07
+ | Commission is not paid on trades flagged as abusive (for example wash trading or opening and closing within [N] seconds to farm rebates).
+ | Must
+ | Anti-abuse rules configurable; flagged trades reported.
+ | COM-08
+ | Partner commissions are not paid from client money and do not change client prices without disclosure [CONFIRM MARK-UP POLICY].
+ | Must
+ | Finance confirms funding source.
+ | 
+Partner portal and back office
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | PTL-01
+ | Partner portal shows referral links, registrations, funded clients, deposits, volume, commission by day and payouts.
+ | Must
+ | Data refreshes at least every [15] minutes.
+ | PTL-02
+ | Partners see only aggregated or pseudonymised data about their clients, never identity documents or bank details.
+ | Must
+ | Access tested by role.
+ | PTL-03
+ | Partners can withdraw commission to a verified account or transfer it to their own trading account.
+ | Must
+ | Minimum payout [$X].
+ | PTL-04
+ | Back office: partner list, approval queue, plan assignment, client transfers, commission adjustments with reason, payout approvals.
+ | Must
+ | All actions logged.
+ | PTL-05
+ | Reports: top partners, client quality (deposit, retention), commission cost vs. revenue per partner.
+ | Should
+ | Exportable to CSV.
+ | 
+7. Regulatory and compliance requirements
+Introducer/IB arrangements comply with [REGULATOR NAME] rules on third-party introducers and inducements.
+Payments to partners disclosed to clients where required [CONFIRM].
+Partner marketing follows the same rules as Mena Markets' own marketing.
+Partners are screened for sanctions and PEP status.
+8. Non-functional requirements
+Area
+ | Requirement
+ | Accuracy
+ | Commission calculations reconcile to trade data with zero difference.
+ | Timeliness
+ | IB rebates available within [24] hours of trade close.
+ | 9. Success measures (KPIs)
+Measure
+ | Target
+ | Active IBs
+ | [N]
+ | Partner-sourced funded clients
+ | [X]%
+ | Commission cost as % of revenue
+ | < [X]%
+ | Commission disputes
+ | < [N] per month
+ | 10. Assumptions, dependencies and constraints
+Partner agreement drafted by legal counsel.
+Rebate rates approved by finance and dealing.
+11. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Rebate rates and CPA amounts
+ | Finance / Partnerships
+ | [DATE]
+ | 2
+ | Licensing rules for IBs in target countries
+ | Compliance
+ | [DATE]
+ | 3
+ | Spread mark-up for IB clients allowed?
+ | Compliance
+ | [DATE]
+ | 4
+ | Payout frequency
+ | Finance
+ | [DATE]
+ | 12. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 

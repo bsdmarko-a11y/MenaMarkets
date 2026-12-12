@@ -1,0 +1,216 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-04 · Products: Forex, Bullion and Energy CFDs
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-04
+ | Title
+ | Products: Forex, Bullion and Energy CFDs
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-00, MM-BRD-01, MM-BRD-02, MM-BRD-03, MM-BRD-05
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document defines the product range Mena Markets will offer at launch and the business requirements for contract specifications, leverage and trading conditions.
+2. Background and business objectives
+All products are contracts for difference (CFDs) settled in cash. No physical delivery takes place.
+Business objectives
+Offer [N] instruments at launch across three asset classes.
+Publish complete, accurate contract specifications for every instrument.
+3. Scope
+In scope
+Forex CFDs: majors, minors, exotics
+Bullion CFDs: gold and silver against USD
+Energy CFDs: Brent crude, WTI crude, natural gas
+Out of scope
+Indices, shares, ETFs, crypto CFDs in phase 1
+Options and futures
+Physical bullion
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Launch instruments
+(leverage values are placeholder retail caps to confirm with the regulator)
+Asset class
+ | Instruments
+ | Contract size (1 lot)
+ | Retail leverage cap
+ | Trading hours (server time)
+ | Forex – majors
+ | EUR/USD, GBP/USD, USD/JPY, USD/CHF, AUD/USD, USD/CAD, NZD/USD
+ | 100,000 base currency
+ | [1:30]
+ | Mon 00:00 – Fri 23:55
+ | Forex – minors
+ | EUR/GBP, EUR/JPY, GBP/JPY, EUR/CHF, AUD/JPY, and others [LIST]
+ | 100,000 base currency
+ | [1:20]
+ | Mon 00:00 – Fri 23:55
+ | Forex – exotics
+ | USD/TRY, EUR/TRY, USD/ZAR, USD/MXN, and others [LIST]
+ | 100,000 base currency
+ | [1:20]
+ | Mon 00:00 – Fri 23:55
+ | Bullion
+ | XAU/USD (gold)
+ | 100 troy oz
+ | [1:20]
+ | Mon 01:00 – Fri 23:55, daily break [TIME]
+ | Bullion
+ | XAG/USD (silver)
+ | 5,000 troy oz
+ | [1:10]
+ | Mon 01:00 – Fri 23:55, daily break [TIME]
+ | Energies
+ | UKOIL (Brent), USOIL (WTI)
+ | 1,000 barrels
+ | [1:10]
+ | Per exchange hours [CONFIRM]
+ | Energies
+ | NGAS (natural gas)
+ | 10,000 MMBtu
+ | [1:10]
+ | Per exchange hours [CONFIRM]
+ | 6. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Product requirements
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | PRD-01
+ | Offer the instruments in the launch table; dealing can add, suspend or remove instruments through configuration.
+ | Must
+ | New instrument appears on platform and website after approval without a code release.
+ | PRD-02
+ | Each instrument has a contract specification: symbol, description, contract size, minimum and maximum lot, lot step, pip size, typical spread, commission, retail and professional leverage, margin %, swap long/short, trading hours and holidays.
+ | Must
+ | Contract-spec page complete for every instrument, in both languages.
+ | PRD-03
+ | Minimum trade size [0.01] lot; maximum [50] lots per order [CONFIRM].
+ | Must
+ | Orders outside the range rejected.
+ | PRD-04
+ | Energy CFDs are based on [FUTURES / CASH] prices; where futures-based, contracts roll over on published dates with a price adjustment.
+ | Must
+ | Rollover calendar published at least [5] days in advance; adjustment shown on statement.
+ | PRD-05
+ | Exotic and energy spreads may widen at market open, rollover and news; this is disclosed on the product pages.
+ | Must
+ | Disclosure text approved by compliance.
+ | PRD-06
+ | Leverage caps are set per client category and per asset class; caps for retail clients follow [APPLICABLE RULEBOOK].
+ | Must
+ | Platform enforces caps on every order.
+ | PRD-07
+ | Swaps are calculated from [LP / INTERBANK] rates plus mark-up and published daily.
+ | Must
+ | Swap table on website matches platform.
+ | PRD-08
+ | Dealing can set an instrument to close-only or suspend it during extreme events.
+ | Must
+ | Clients see the status on the platform.
+ | PRD-09
+ | Product governance: target market and negative target market defined for each asset class and reviewed every [12] months.
+ | Must
+ | Product governance record approved by compliance.
+ | 
+7. Regulatory and compliance requirements
+Product governance and target-market assessment per [APPLICABLE RULEBOOK].
+Key information documents (KIDs) or equivalent product disclosures published if required.
+Leverage caps and margin close-out rules for retail clients.
+8. Non-functional requirements
+Area
+ | Requirement
+ | Data
+ | Contract specifications held in one source used by platform, website and back office.
+ | 9. Success measures (KPIs)
+Measure
+ | Target
+ | Share of volume by asset class
+ | Tracked monthly
+ | Average spread vs. published typical spread
+ | Within [X]%
+ | 10. Assumptions, dependencies and constraints
+LP(s) provide pricing for every launch instrument.
+Exotic currency list approved by risk.
+11. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Final exotic and minor FX list
+ | Dealing
+ | [DATE]
+ | 2
+ | Energy price basis and rollover
+ | Dealing
+ | [DATE]
+ | 3
+ | Leverage caps per category
+ | Compliance / Risk
+ | [DATE]
+ | 4
+ | Max lot sizes
+ | Risk
+ | [DATE]
+ | 12. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 

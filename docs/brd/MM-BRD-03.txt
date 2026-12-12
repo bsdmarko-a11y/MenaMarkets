@@ -1,0 +1,237 @@
+MENA MARKETS
+Business Requirements Document
+MM-BRD-03 · Trading Platform (MenaTrader)
+Item
+ | Detail
+ | Document ID
+ | MM-BRD-03
+ | Title
+ | Trading Platform (MenaTrader)
+ | Version
+ | 0.1 – Draft for review
+ | Date
+ | 12 December 2026
+ | Business owner
+ | [BUSINESS OWNER NAME]
+ | Prepared by
+ | [AUTHOR NAME]
+ | Status
+ | Draft – not approved
+ | Related documents
+ | MM-BRD-00, MM-BRD-01, MM-BRD-02, MM-BRD-04, MM-BRD-05
+ | 
+Important: this is a draft for internal planning. Text in [SQUARE BRACKETS] is a placeholder that the business must confirm. Nothing in this document states or implies that Mena Markets holds any licence or regulatory approval; every regulatory point must be confirmed with [REGULATOR NAME] and legal counsel.
+
+1. Purpose
+This document defines the business requirements for MenaTrader, the single trading platform Mena Markets will offer, available on web and mobile.
+2. Background and business objectives
+Offering one platform reduces cost, support effort and operational risk. MenaTrader must give clients a complete, reliable trading experience and give the dealing desk full control of pricing, risk and execution. Decision [BUILD / WHITE-LABEL – CONFIRM] determines how MenaTrader is delivered; requirements apply either way.
+Business objectives
+Deliver one platform with web and mobile parity.
+Fill market orders in under [100] ms at the 99th percentile.
+Keep platform uptime at [99.9]% during market hours.
+3. Scope
+In scope
+Web trader and mobile (responsive web / native app [CONFIRM])
+Price feed, charting, order types, position management
+Margin, stop-out, swaps, negative balance protection
+Dealing desk and risk controls
+Out of scope
+Any second platform
+Algorithmic trading APIs for clients in phase 1 [CONFIRM]
+Copy/social trading
+4. Stakeholders
+Role
+ | Name / title
+ | Responsibility
+ | Executive sponsor
+ | [CEO / MANAGING DIRECTOR]
+ | Approves scope, budget and launch
+ | Business owner
+ | [HEAD OF BUSINESS / COO]
+ | Owns this BRD and signs off requirements
+ | Compliance & MLRO
+ | [COMPLIANCE OFFICER / MLRO]
+ | Confirms regulatory, KYC and AML requirements
+ | Risk & dealing
+ | [HEAD OF DEALING / RISK]
+ | Pricing, exposure, leverage and margin rules
+ | Finance
+ | [CFO / HEAD OF FINANCE]
+ | Client money, payments, reconciliation, commissions
+ | Technology
+ | [CTO / DELIVERY LEAD]
+ | Solution design, delivery and support
+ | Marketing & partnerships
+ | [HEAD OF MARKETING / PARTNERSHIPS]
+ | Website content, campaigns, IB and affiliate program
+ | Customer support
+ | [HEAD OF SUPPORT]
+ | Client and partner support processes
+ | 5. Business requirements
+Priority uses MoSCoW: Must (needed for launch), Should (important, can follow shortly after launch), Could (nice to have).
+Client trading features
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | PLT-01
+ | Watchlist with live bid, ask, spread and daily change for all instruments, grouped by forex, bullion and energies.
+ | Must
+ | Prices stream without page refresh.
+ | PLT-02
+ | Interactive charts with timeframes from 1 minute to 1 month, common indicators and drawing tools.
+ | Must
+ | At least [N] indicators; chart settings saved per client.
+ | PLT-03
+ | Order types: market, limit, stop, with stop loss and take profit; good-till-cancelled and good-till-date expiry.
+ | Must
+ | All order types can be placed, modified and cancelled.
+ | PLT-04
+ | Order ticket shows required margin, free margin after the trade, pip value, spread and commission before confirmation.
+ | Must
+ | Values match the margin engine.
+ | PLT-05
+ | Open positions, pending orders and history with floating profit/loss updated live.
+ | Must
+ | P/L matches statement values.
+ | PLT-06
+ | One-click trading option, off by default.
+ | Should
+ | Client must opt in and confirm a warning.
+ | PLT-07
+ | Partial close and close-all functions.
+ | Should
+ | Partial close records separate fills.
+ | PLT-08
+ | In-app alerts for fills, margin call, stop-out, price alerts and deposits.
+ | Must
+ | Alert shown within 5 seconds of the event.
+ | PLT-09
+ | Economic calendar and news inside the platform.
+ | Should
+ | Shared with the website feed.
+ | PLT-10
+ | Full English and Arabic interface, including right-to-left layout.
+ | Must
+ | Language switch keeps open screens.
+ | 
+Pricing, execution and risk
+ID
+ | Requirement
+ | Priority
+ | Acceptance criteria
+ | EXE-01
+ | Prices are aggregated from [LP NAME(S)]; mark-up applied per account type and instrument from configuration.
+ | Must
+ | Dealing can change mark-ups; change logged.
+ | EXE-02
+ | Execution model: [MARKET EXECUTION, A-BOOK/B-BOOK/HYBRID – CONFIRM], described in the order execution policy.
+ | Must
+ | Platform behaviour matches published policy.
+ | EXE-03
+ | Slippage applied symmetrically (positive and negative) where market execution is used.
+ | Must
+ | Execution report shows positive and negative slippage.
+ | EXE-04
+ | Margin, free margin and margin level calculated in real time.
+ | Must
+ | Margin level visible to the client at all times.
+ | EXE-05
+ | Margin call warning at [100]% margin level; stop-out at [50]%, closing the largest losing position first.
+ | Must
+ | Stop-out tested with price gaps; order of closure recorded.
+ | EXE-06
+ | Retail balances never go below zero; any negative balance after a gap is reset to zero automatically.
+ | Must
+ | Adjustment booked in ledger and visible on statement.
+ | EXE-07
+ | Swaps charged/credited at daily rollover [TIME], triple swap on [WEDNESDAY]; none on Islamic accounts.
+ | Must
+ | Swap rates from configuration; statement shows each swap.
+ | EXE-08
+ | Trading hours and holiday schedules per instrument; orders outside hours are rejected.
+ | Must
+ | Calendar maintained by dealing.
+ | EXE-09
+ | Dealing desk can view exposure by instrument and client, accounts near stop-out and largest traders, and can set instruments to close-only.
+ | Must
+ | Dashboard updates live.
+ | EXE-10
+ | Every price, order, fill and modification is time-stamped and stored for regulatory reporting.
+ | Must
+ | Any trade can be reconstructed with the price at the time.
+ | 
+6. Regulatory and compliance requirements
+Best/fair execution obligations per [APPLICABLE RULEBOOK] and the published order execution policy.
+Leverage limits by client category and instrument.
+Negative balance protection for retail clients.
+Transaction reporting to [REGULATOR / TRADE REPOSITORY] if required.
+7. Non-functional requirements
+Area
+ | Requirement
+ | Latency
+ | Market order fill < [100] ms p99.
+ | Capacity
+ | [5,000] concurrent users, [500] orders/second.
+ | Resilience
+ | Failover data centre; recovery point objective [0], recovery time objective [15] minutes.
+ | Devices
+ | Latest two versions of Chrome, Safari, Edge, Firefox; iOS [16]+ and Android [10]+.
+ | 8. Success measures (KPIs)
+Measure
+ | Target
+ | Fill latency p99
+ | < [100] ms
+ | Requotes/rejections
+ | < [0.5]%
+ | Platform uptime
+ | [99.9]%
+ | Client app rating
+ | >= [4.5]
+ | 9. Assumptions, dependencies and constraints
+Liquidity provider bridge supports the instruments in MM-BRD-04.
+Hosting at [DATA CENTRE / CLOUD REGION] close to LP servers.
+10. Open items and placeholders to confirm
+#
+ | Item to confirm
+ | Owner
+ | Due date
+ | 1
+ | Build vs white-label MenaTrader
+ | Technology / Executive sponsor
+ | [DATE]
+ | 2
+ | Execution model
+ | Dealing / Compliance
+ | [DATE]
+ | 3
+ | Native mobile apps or responsive web at launch
+ | Technology
+ | [DATE]
+ | 4
+ | Margin call and stop-out levels
+ | Risk
+ | [DATE]
+ | 11. Approval
+Role
+ | Name
+ | Signature
+ | Date
+ | Executive sponsor
+ | 
+ | 
+ | 
+ | Business owner
+ | 
+ | 
+ | 
+ | Compliance
+ | 
+ | 
+ | 
+ | Technology
+ | 
+ | 
+ | 
+ | 
